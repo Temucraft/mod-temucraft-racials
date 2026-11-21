@@ -1,5 +1,7 @@
 # mod-temucraft-racials
 
+> **This module has moved into [mod-temucraft-classes](https://github.com/Temucraft/mod-temucraft-classes).** This repository is kept read-only for its history. Don't install both: use mod-temucraft-classes.
+
 Racials for Temucraft: every racial at its best and usable more often, and heritage (carry another race's racials, plus a second racial from the races you can't play).
 
 Before: mod-temucraft-racials, mod-temucraft-heritage. Their tables, SQL file names, texts (`module_string` rows under their old names), settings and addon prefixes are unchanged, so an existing server only swaps the folders.
