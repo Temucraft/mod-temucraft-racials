@@ -45,13 +45,13 @@ Heritage: a player can carry the racial traits of another race instead of their 
 Quickness, an orc with Every Man for Himself. Going back to their own traits is always possible (and free).
 
 - **Choosing**: the **Heritage** button beside the character window (or `/heritage`) lists the races with their
-  traits; or `.heritage` (list), `.heritage choose <race name or id>`, `.heritage reset`.
+  traits; or `.temucraft heritage` (list), `.temucraft heritage choose <race name or id>`, `.temucraft heritage reset`.
 - **Rules** (config): from level 10, 10 gold, then 24 hours before the next change; optionally only races of the
   player's own faction.
 - **Second racial**: on top of the heritage, a character can carry racials of races that can't be played on this
   server (Pandaren, Vulpera, Dracthyr... whatever the client has that no playable race owns), one by default, 10 gold
-  each, dropping is free: in the same menu, or `.heritage bonus` (list), `.heritage take <name or id>`,
-  `.heritage drop <name or id>`. Kept per character (`mod_temucraft_heritage_bonus`).
+  each, dropping is free: in the same menu, or `.temucraft heritage bonus` (list), `.temucraft heritage take <name or id>`,
+  `.temucraft heritage drop <name or id>`. Kept per character (`mod_temucraft_heritage_bonus`).
 - **What changes**: all racial traits of the race (actives and passives, weapon specializations, resistances...).
   Class versions follow the player's class (Blood Fury for casters, Arcane Torrent for energy users, Gift of the
   Naaru...). Languages, looks and reputations stay those of the player's own race.

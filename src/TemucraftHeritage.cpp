@@ -12,7 +12,7 @@
 // add are offered too. Class-specific versions (Blood Fury, Arcane Torrent, Gift of the
 // Naaru...) follow the player's class.
 //
-// - .heritage, .heritage choose <race>, .heritage reset; a Heritage button on the character window (addon messages,
+// - .temucraft heritage, .temucraft heritage choose <race>, .temucraft heritage reset; a Heritage button on the character window (addon messages,
 //   prefix THR).
 // - Rules in the config: minimum level, price, how long before changing again, same faction only.
 
@@ -570,14 +570,14 @@ public:
     {
         static ChatCommandTable sub =
         {
-            { "choose", HandleChoose, SEC_PLAYER, Console::No },
-            { "reset",  HandleReset,  SEC_PLAYER, Console::No },
-            { "bonus",  HandleBonus,  SEC_PLAYER, Console::No },
-            { "take",   HandleTake,   SEC_PLAYER, Console::No },
-            { "drop",   HandleDrop,   SEC_PLAYER, Console::No },
-            { "",       HandleList,   SEC_PLAYER, Console::No },
+            { "choose", HandleChoose, 102850, Console::No },
+            { "reset",  HandleReset,  102851, Console::No },
+            { "bonus",  HandleBonus,  102852, Console::No },
+            { "take",   HandleTake,   102853, Console::No },
+            { "drop",   HandleDrop,   102854, Console::No },
+            { "",       HandleList,   102855, Console::No },
         };
-        static ChatCommandTable root = { { "heritage", sub } };
+        static ChatCommandTable root = { { "temucraft heritage", sub } };
         return root;
     }
 
@@ -605,7 +605,7 @@ public:
                     names += (names.empty() ? "" : ", ") + std::string(info->SpellName[locale]);
             handler->PSendSysMessage(Say(player, T_ROW, "  {} ({}): {}"), RaceName(player, race), race, names);
         }
-        handler->SendSysMessage(Say(player, T_HELP, ".heritage choose <race> | .heritage reset | .heritage bonus"));
+        handler->SendSysMessage(Say(player, T_HELP, ".temucraft heritage choose <race> | .temucraft heritage reset | .temucraft heritage bonus"));
         return true;
     }
 
@@ -630,7 +630,7 @@ public:
         if (!player)
             return false;
         std::vector<uint32> const& chosen = bonusChosen[player->GetGUID().GetCounter()];
-        handler->PSendSysMessage(Say(player, T_BONUS_HEAD, "Second racials (carry up to {}, {} gold each; .heritage take|drop <name>):"),
+        handler->PSendSysMessage(Say(player, T_BONUS_HEAD, "Second racials (carry up to {}, {} gold each; .temucraft heritage take|drop <name>):"),
             settings.bonusCount, settings.bonusCost / GOLD);
         LocaleConstant locale = handler->GetSessionDbcLocale();
         for (Bonus const& b : bonusPool)

@@ -13,10 +13,10 @@ INSERT INTO `module_string` (`module`, `id`, `string`) VALUES
 ('mod-temucraft-heritage', 10, 'Racial traits you can take on:'),
 ('mod-temucraft-heritage', 11, '  {} ({}): {}'),
 ('mod-temucraft-heritage', 12, '|cffe6cc80Heritage:|r {} (level {}+, {} gold, then {} h before the next change).'),
-('mod-temucraft-heritage', 13, '.heritage choose <race> | .heritage reset | .heritage bonus'),
+('mod-temucraft-heritage', 13, '.temucraft heritage choose <race> | .temucraft heritage reset | .temucraft heritage bonus'),
 ('mod-temucraft-heritage', 14, 'That second racial isn''t available.'),
 ('mod-temucraft-heritage', 15, '|cffe6cc80Heritage:|r you no longer carry {}.'),
 ('mod-temucraft-heritage', 16, 'You already carry {} second racial(s); drop one first.'),
 ('mod-temucraft-heritage', 17, '|cffe6cc80Heritage:|r you now also carry {}.'),
-('mod-temucraft-heritage', 18, 'Second racials (carry up to {}, {} gold each; .heritage take|drop <name>):'),
+('mod-temucraft-heritage', 18, 'Second racials (carry up to {}, {} gold each; .temucraft heritage take|drop <name>):'),
 ('mod-temucraft-heritage', 19, '  {}{} ({})');
