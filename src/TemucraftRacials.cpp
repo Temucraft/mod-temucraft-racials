@@ -10,7 +10,7 @@
 // - Cooldowns: every racial (Rank "Racial") with a cooldown is shortened by CooldownCut %, never above MaxCooldown nor
 //   below MinCooldown seconds (Berserking 3 min -> 2, War Stomp 2 min -> 90 sec...); per-spell overrides. The server and
 //   the client's cooldown are both corrected right after the cast.
-// - Stoneform also removes curses and magic and cuts damage taken by 10% while it lasts.
+// - Stoneform also removes curses and magic and cuts damage taken by 10% (Temucraft.Racials.Stoneform.Percent) while it lasts.
 // - Gift of the Naaru heals at least 20% of the target's maximum health.
 // - Hardiness and Da Voodoo Shuffle: 20% shorter stuns / movement impairing effects (from 15%).
 // - The Human Spirit: 10% more Spirit (from 3%). Diplomacy: also a vendor discount with factions you're Friendly
@@ -57,6 +57,7 @@ namespace
         bool stoneform = true;
         bool gift = true;
         float giftPct = 20.0f;
+        float stoneformFactor = 0.9f;
         bool resistance = true;
         int32 resistancePct = 20;
         bool humanSpirit = true;
@@ -91,6 +92,7 @@ namespace
                 settings.overrides[uint32(std::strtoul(pair.substr(0, colon).c_str(), nullptr, 10))] =
                     uint32(std::strtoul(pair.substr(colon + 1).c_str(), nullptr, 10));
         settings.stoneform = sConfigMgr->GetOption<bool>("Temucraft.Racials.Stoneform", true);
+        settings.stoneformFactor = 1.0f - sConfigMgr->GetOption<float>("Temucraft.Racials.Stoneform.Percent", 10.0f) / 100.0f;
         settings.gift = sConfigMgr->GetOption<bool>("Temucraft.Racials.GiftOfTheNaaru", true);
         settings.giftPct = sConfigMgr->GetOption<float>("Temucraft.Racials.GiftOfTheNaaru.Percent", 20.0f);
         settings.resistance = sConfigMgr->GetOption<bool>("Temucraft.Racials.Hardiness", true);
@@ -163,19 +165,19 @@ public:
     void ModifyMeleeDamage(Unit* target, Unit* /*attacker*/, uint32& damage) override
     {
         if (Stone(target))
-            damage = uint32(damage * 0.9f);
+            damage = uint32(damage * settings.stoneformFactor);
     }
 
     void ModifySpellDamageTaken(Unit* target, Unit* /*attacker*/, int32& damage, SpellInfo const* /*spellInfo*/) override
     {
         if (damage > 0 && Stone(target))
-            damage = int32(damage * 0.9f);
+            damage = int32(damage * settings.stoneformFactor);
     }
 
     void ModifyPeriodicDamageAurasTick(Unit* target, Unit* /*attacker*/, uint32& damage, SpellInfo const* /*spellInfo*/) override
     {
         if (Stone(target))
-            damage = uint32(damage * 0.9f);
+            damage = uint32(damage * settings.stoneformFactor);
     }
 };
 

@@ -106,3 +106,10 @@ Temucraft.Heritage.SameFaction = 0
 Temucraft.Heritage.Bonus.Count = 1
 Temucraft.Heritage.Bonus.Cost = 100000
 Temucraft.Heritage.Bonus.Exclude = ""
+
+#
+#    Temucraft.Racials.Stoneform.Percent
+#        Description: Stoneform: percent less damage taken while it lasts.
+#        Default:     10
+
+Temucraft.Racials.Stoneform.Percent = 10
